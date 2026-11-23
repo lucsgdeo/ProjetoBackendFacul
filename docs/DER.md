@@ -1,7 +1,8 @@
 # Modelo de dados (DER)
 
 Uma versão em imagem do diagrama está disponível em
-[`imagens/der.png`](imagens/der.png).
+[`imagens/der.svg`](imagens/der.svg) (vetorial) e
+[`imagens/der.png`](imagens/der.png) (PNG com 3× a resolução original).
 
 O banco foi modelado no Prisma (`prisma/schema.prisma`) e a migração gerada em
 `prisma/migrations/`. O diagrama abaixo mostra as tabelas e os relacionamentos

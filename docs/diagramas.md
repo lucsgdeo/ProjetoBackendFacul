@@ -1,12 +1,24 @@
 # Diagramas de domínio
 
 As versões em imagem estão disponíveis em
-[`imagens/diagrama-classes.png`](imagens/diagrama-classes.png) e
-[`imagens/diagrama-sequencia.png`](imagens/diagrama-sequencia.png).
+[`imagens/diagrama-classes.svg`](imagens/diagrama-classes.svg),
+[`imagens/diagrama-casos-uso.svg`](imagens/diagrama-casos-uso.svg) e
+[`imagens/diagrama-sequencia.svg`](imagens/diagrama-sequencia.svg), além das
+versões PNG em alta resolução (3×). O código-fonte do diagrama de casos de uso
+está em [`casos-de-uso.mmd`](casos-de-uso.mmd).
 
 Além do DER (`docs/DER.md`), o enunciado pede um **diagrama de classes** da
-visão de domínio. O diagrama de sequência do fluxo crítico ajuda a entender a
-integração com o pagamento mock.
+visão de domínio e um **diagrama de casos de uso**. O diagrama de sequência do
+fluxo crítico ajuda a entender a integração com o pagamento mock.
+
+### Casos de uso
+
+Atores: **Cliente**, **Atendente**, **Cozinha**, **Gerente** e o sistema externo
+**Gateway de Pagamento Mock**. Os principais casos de uso são: cadastrar cliente
+e consentir LGPD, autenticar, consultar unidades/cardápio, consultar e movimentar
+estoque, criar pedido multicanal, solicitar pagamento mock, atualizar status,
+cancelar pedido com estorno, consultar fidelidade e consultar auditoria. O
+código-fonte Mermaid está em [`casos-de-uso.mmd`](casos-de-uso.mmd).
 
 ## Diagrama de classes (domínio)
 

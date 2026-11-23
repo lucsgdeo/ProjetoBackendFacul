@@ -9,6 +9,10 @@ A API usa **Node.js + TypeScript + Express + PostgreSQL + Prisma**, autenticaç�
 com **JWT** e senhas com **bcrypt**, documentação **Swagger/OpenAPI**, validação
 com **Zod** e configuração via **dotenv**.
 
+**Repositório público:** https://github.com/seu-usuario/ProjetoBackendFacul
+
+**Relatório (RU 5297094):** [`docs/RU_Projeto_Back_End.pdf`](docs/RU_Projeto_Back_End.pdf)
+
 ## Sumário
 
 - [Pré-requisitos](#pré-requisitos)
@@ -248,11 +252,9 @@ docs/               DER, arquitetura e plano de testes
 
 ## Documentos de apoio
 
-- [Relatório técnico em PDF (ABNT)](docs/relatorio-tecnico-abnt.pdf)
-- [Modelo de dados / DER](docs/DER.md) — [imagem PNG](docs/imagens/der.png)
-- [Diagramas de classes e sequência](docs/diagramas.md) — [classes](docs/imagens/diagrama-classes.png), [sequência](docs/imagens/diagrama-sequencia.png)
+- [Relatório em PDF (ABNT, RU 5297094)](docs/RU_Projeto_Back_End.pdf)
+- [Modelo de dados / DER](docs/DER.md) — [SVG](docs/imagens/der.svg), [PNG 3×](docs/imagens/der.png)
+- [Diagramas de classes, casos de uso e sequência](docs/diagramas.md) — [classes](docs/imagens/diagrama-classes.svg), [casos de uso](docs/imagens/diagrama-casos-uso.svg), [sequência](docs/imagens/diagrama-sequencia.svg)
 - [Arquitetura e regras](docs/arquitetura.md)
 - [LGPD, privacidade e segurança](docs/lgpd.md)
 - [Plano de testes](docs/plano-de-testes.md)
-
-A inteligência artificial foi utilizada apenas como referência, para revisão do código e para corrigir bugs pontuais. Todas as decisões e validações finais foram revisadas pelo autor.

@@ -1,0 +1,45 @@
+flowchart LR
+    CLI((Cliente))
+    ATE((Atendente))
+    COZ((Cozinha))
+    GER((Gerente))
+    GAT((Gateway de Pagamento Mock))
+
+    subgraph SIS["Sistema Raízes do Nordeste - API"]
+        UC1([Cadastrar-se e registrar consentimento LGPD])
+        UC2([Autenticar e obter JWT])
+        UC3([Consultar unidades e cardápio por unidade])
+        UC4([Consultar e movimentar estoque])
+        UC5([Criar pedido multicanal])
+        UC6([Solicitar pagamento mock])
+        UC7([Atualizar status do pedido])
+        UC8([Cancelar pedido e estornar estoque/pontos])
+        UC9([Consultar saldo e histórico de fidelidade])
+        UC10([Consultar logs de auditoria])
+    end
+
+    CLI --- UC1
+    CLI --- UC2
+    CLI --- UC3
+    CLI --- UC5
+    CLI --- UC6
+    CLI --- UC9
+    ATE --- UC2
+    ATE --- UC3
+    ATE --- UC4
+    ATE --- UC5
+    ATE --- UC6
+    ATE --- UC7
+    COZ --- UC2
+    COZ --- UC4
+    COZ --- UC7
+    GER --- UC2
+    GER --- UC3
+    GER --- UC4
+    GER --- UC5
+    GER --- UC6
+    GER --- UC7
+    GER --- UC8
+    GER --- UC9
+    GER --- UC10
+    UC6 --- GAT

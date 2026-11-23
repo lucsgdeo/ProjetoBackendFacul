@@ -3,3 +3,16 @@ node_modules
 .env
 
 dist
+
+# Código gerado pelo Prisma (recriado com "npx prisma generate")
+src/generated
+
+# Arquivos que o TypeScript pode gerar na raiz se a configuração mudar
+prisma.config.js
+prisma.config.js.map
+prisma.config.d.ts
+prisma.config.d.ts.map
+prisma/seed.js
+prisma/seed.js.map
+prisma/seed.d.ts
+prisma/seed.d.ts.map

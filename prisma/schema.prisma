@@ -1,8 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// Schema do banco de dados da API "Raízes do Nordeste".
+// Foi mantido simples de propósito: cada tabela representa uma parte do fluxo
+// de pedido, pagamento, estoque, fidelidade e auditoria.
 
 generator client {
   provider = "prisma-client-js"
@@ -11,4 +9,254 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+enum RoleUsuario {
+  CLIENTE
+  ATENDENTE
+  COZINHA
+  GERENTE
+}
+
+enum CanalPedido {
+  APP
+  TOTEM
+  BALCAO
+  PICKUP
+  WEB
+}
+
+enum StatusPedido {
+  AGUARDANDO_PAGAMENTO
+  CONFIRMADO
+  EM_PREPARO
+  PRONTO
+  ENTREGUE
+  CANCELADO
+  PAGAMENTO_RECUSADO
+}
+
+enum StatusPagamento {
+  PENDENTE
+  APROVADO
+  RECUSADO
+}
+
+enum FormaPagamento {
+  MOCK
+  PIX
+  CARTAO
+  DINHEIRO
+}
+
+enum TipoMovimentacaoEstoque {
+  ENTRADA
+  SAIDA
+}
+
+enum TipoMovimentacaoFidelidade {
+  CREDITO
+  DEBITO
+}
+
+model Usuario {
+  id                      Int         @id @default(autoincrement())
+  nome                    String
+  email                   String      @unique
+  senhaHash               String
+  role                    RoleUsuario @default(CLIENTE)
+  ativo                   Boolean     @default(true)
+  consentimentoLgpd       Boolean     @default(false)
+  consentimentoLgpdEm     DateTime?
+  consentimentoFidelidade Boolean     @default(false)
+  pontosFidelidade        Int         @default(0)
+  criadoEm                DateTime    @default(now())
+  atualizadoEm            DateTime    @updatedAt
+
+  pedidos                 Pedido[]                 @relation("PedidoCliente")
+  movimentacoesEstoque    MovimentacaoEstoque[]
+  movimentacoesFidelidade MovimentacaoFidelidade[]
+  logsAuditoria           LogAuditoria[]
+
+  @@map("usuarios")
+}
+
+model Unidade {
+  id           Int      @id @default(autoincrement())
+  nome         String
+  cidade       String
+  endereco     String
+  ativo        Boolean  @default(true)
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  estoques             Estoque[]
+  pedidos              Pedido[]
+  promocoes            Promocao[]
+  movimentacoesEstoque MovimentacaoEstoque[]
+
+  @@map("unidades")
+}
+
+model Produto {
+  id           Int      @id @default(autoincrement())
+  nome         String   @unique
+  descricao    String?
+  preco        Decimal  @db.Decimal(10, 2)
+  ativo        Boolean  @default(true)
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  estoques             Estoque[]
+  itensPedido          ItemPedido[]
+  promocoes            Promocao[]
+  movimentacoesEstoque MovimentacaoEstoque[]
+
+  @@map("produtos")
+}
+
+model Estoque {
+  id           Int      @id @default(autoincrement())
+  unidadeId    Int
+  produtoId    Int
+  quantidade   Int      @default(0)
+  atualizadoEm DateTime @updatedAt
+
+  unidade Unidade @relation(fields: [unidadeId], references: [id])
+  produto Produto @relation(fields: [produtoId], references: [id])
+
+  @@unique([unidadeId, produtoId])
+  @@index([unidadeId])
+  @@map("estoques")
+}
+
+model Promocao {
+  id         Int       @id @default(autoincrement())
+  nome       String
+  percentual Int
+  unidadeId  Int?
+  produtoId  Int?
+  ativo      Boolean   @default(true)
+  inicio     DateTime  @default(now())
+  fim        DateTime?
+  criadoEm   DateTime  @default(now())
+
+  unidade Unidade? @relation(fields: [unidadeId], references: [id])
+  produto Produto? @relation(fields: [produtoId], references: [id])
+
+  @@index([unidadeId])
+  @@index([produtoId])
+  @@map("promocoes")
+}
+
+model Pedido {
+  id                 Int            @id @default(autoincrement())
+  clienteId          Int
+  unidadeId          Int
+  canalPedido        CanalPedido
+  status             StatusPedido   @default(AGUARDANDO_PAGAMENTO)
+  formaPagamento     FormaPagamento @default(MOCK)
+  subtotal           Decimal        @db.Decimal(10, 2)
+  descontoPromocao   Decimal        @default(0) @db.Decimal(10, 2)
+  descontoFidelidade Decimal        @default(0) @db.Decimal(10, 2)
+  total              Decimal        @db.Decimal(10, 2)
+  pontosUtilizados   Int            @default(0)
+  chaveIdempotencia  String?        @unique
+  observacao         String?
+  criadoEm           DateTime       @default(now())
+  atualizadoEm       DateTime       @updatedAt
+
+  cliente                 Usuario                  @relation("PedidoCliente", fields: [clienteId], references: [id])
+  unidade                 Unidade                  @relation(fields: [unidadeId], references: [id])
+  itens                   ItemPedido[]
+  pagamento               Pagamento?
+  movimentacoesFidelidade MovimentacaoFidelidade[]
+
+  @@index([clienteId])
+  @@index([unidadeId])
+  @@index([canalPedido])
+  @@index([status])
+  @@map("pedidos")
+}
+
+model ItemPedido {
+  id                 Int     @id @default(autoincrement())
+  pedidoId           Int
+  produtoId          Int
+  quantidade         Int
+  precoUnitario      Decimal @db.Decimal(10, 2)
+  percentualDesconto Int     @default(0)
+  subtotal           Decimal @db.Decimal(10, 2)
+
+  pedido  Pedido  @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  produto Produto @relation(fields: [produtoId], references: [id])
+
+  @@index([pedidoId])
+  @@map("itens_pedido")
+}
+
+model Pagamento {
+  id           Int             @id @default(autoincrement())
+  pedidoId     Int             @unique
+  status       StatusPagamento @default(PENDENTE)
+  valor        Decimal         @db.Decimal(10, 2)
+  mensagem     String?
+  transacaoId  String?
+  criadoEm     DateTime        @default(now())
+  atualizadoEm DateTime        @updatedAt
+
+  pedido Pedido @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+
+  @@map("pagamentos")
+}
+
+model MovimentacaoEstoque {
+  id         Int                     @id @default(autoincrement())
+  unidadeId  Int
+  produtoId  Int
+  usuarioId  Int
+  tipo       TipoMovimentacaoEstoque
+  quantidade Int
+  motivo     String
+  criadoEm   DateTime                @default(now())
+
+  unidade Unidade @relation(fields: [unidadeId], references: [id])
+  produto Produto @relation(fields: [produtoId], references: [id])
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  @@index([unidadeId, produtoId])
+  @@map("movimentacoes_estoque")
+}
+
+model MovimentacaoFidelidade {
+  id        Int                        @id @default(autoincrement())
+  clienteId Int
+  pedidoId  Int?
+  tipo      TipoMovimentacaoFidelidade
+  pontos    Int
+  descricao String
+  criadoEm  DateTime                   @default(now())
+
+  cliente Usuario @relation(fields: [clienteId], references: [id])
+  pedido  Pedido? @relation(fields: [pedidoId], references: [id])
+
+  @@index([clienteId])
+  @@map("movimentacoes_fidelidade")
+}
+
+model LogAuditoria {
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int?
+  acao       String
+  entidade   String
+  entidadeId String?
+  detalhes   Json?
+  ip         String?
+  criadoEm   DateTime @default(now())
+
+  usuario Usuario? @relation(fields: [usuarioId], references: [id])
+
+  @@index([usuarioId])
+  @@index([criadoEm])
+  @@map("logs_auditoria")
 }

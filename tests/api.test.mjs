@@ -66,15 +66,28 @@ async function login(email, senha) {
   return resposta.dados.accessToken;
 }
 
+// Percorre todas as páginas do estoque da unidade 1. Cada execução dos testes
+// cria produtos novos, então o produto procurado pode não estar na página 1.
 async function buscarEstoqueDoProduto(token, produtoId) {
-  const resposta = await chamar("GET", "/unidades/1/estoque", { token });
-  assert.equal(resposta.status, 200);
+  for (let page = 1; ; page++) {
+    const resposta = await chamar(
+      "GET",
+      `/unidades/1/estoque?page=${page}&limit=100`,
+      { token }
+    );
+    assert.equal(resposta.status, 200);
 
-  const item = resposta.dados.data.find(
-    (estoque) => estoque.produtoId === produtoId
-  );
-  assert.ok(item, "Produto de teste deveria existir no estoque da unidade 1");
-  return item.quantidade;
+    const item = resposta.dados.data.find(
+      (estoque) => estoque.produtoId === produtoId
+    );
+    if (item) {
+      return item.quantidade;
+    }
+
+    if (page >= resposta.dados.paginacao.totalPaginas) {
+      assert.fail("Produto de teste deveria existir no estoque da unidade 1");
+    }
+  }
 }
 
 function dadosDoPedido(quantidade, extras = {}) {

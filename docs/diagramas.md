@@ -4,8 +4,9 @@ As versões em imagem estão disponíveis em
 [`imagens/diagrama-classes.svg`](imagens/diagrama-classes.svg),
 [`imagens/diagrama-casos-uso.svg`](imagens/diagrama-casos-uso.svg) e
 [`imagens/diagrama-sequencia.svg`](imagens/diagrama-sequencia.svg), além das
-versões PNG em alta resolução (3×). O código-fonte do diagrama de casos de uso
-está em [`casos-de-uso.mmd`](casos-de-uso.mmd).
+versões PNG em alta resolução (3×). O diagrama de casos de uso foi desenhado
+com os atores em ambos os lados e bonecos UML, para reduzir o cruzamento de
+linhas.
 
 Além do DER (`docs/DER.md`), o enunciado pede um **diagrama de classes** da
 visão de domínio e um **diagrama de casos de uso**. O diagrama de sequência do

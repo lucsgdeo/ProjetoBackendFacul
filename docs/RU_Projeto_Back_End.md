@@ -490,4 +490,4 @@ ZOD. *Documentation*. Disponível em: https://zod.dev. Acesso em: 22 nov. 2026.
 ## 11. Uso de Inteligência Artificial
 
 A inteligência artificial foi utilizada apenas como referência e para a escrita de certos
-textos específicos deste relatório.
+textos específicos, entre eles o README do repositório.

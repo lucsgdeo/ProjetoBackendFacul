@@ -258,3 +258,8 @@ docs/               DER, arquitetura e plano de testes
 - [Arquitetura e regras](docs/arquitetura.md)
 - [LGPD, privacidade e segurança](docs/lgpd.md)
 - [Plano de testes](docs/plano-de-testes.md)
+
+## Uso de Inteligência Artificial
+
+A inteligência artificial foi utilizada exclusivamente como apoio na redação, estruturação e revisão textual deste arquivo (`README.md`).
+

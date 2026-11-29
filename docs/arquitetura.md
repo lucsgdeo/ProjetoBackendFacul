@@ -7,7 +7,7 @@ src/
 ├── api/                 camada HTTP (Express)
 │   ├── controllers/     leem req/res, validam e chamam a aplicação
 │   ├── docs/            especificação OpenAPI
-│   ├── middlewares/     autenticação, papéis, erros, pars helpers
+│   ├── middlewares/     autenticação, papéis, erros e validação
 │   ├── routes/          definição das rotas
 │   └── schemas/         validações com Zod
 ├── application/         regras de negócio (casos de uso)

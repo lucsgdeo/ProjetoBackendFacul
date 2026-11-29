@@ -35,7 +35,7 @@ com **Zod** e configuração via **dotenv**.
 Exemplo de criação do banco com `psql`:
 
 ```sql
-CREATE USER raizes WITH PASSWORD 'raizes123';
+CREATE USER raizes WITH CREATEDB PASSWORD 'raizes123';
 CREATE DATABASE raizes_nordeste OWNER raizes;
 GRANT ALL PRIVILEGES ON DATABASE raizes_nordeste TO raizes;
 ```

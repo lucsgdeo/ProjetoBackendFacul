@@ -2,31 +2,21 @@
 
 Projeto Multidisciplinar UNINTER — Trilha Back-End
 
-- **Autor:** Lucas
+- **Autor:** Lucas Gomes de Oliveira
 - **RU:** 5297094
-- **Curso:** Projeto Multidisciplinar — Desenvolvimento Back-End
-- **Instituição:** UNINTER
+- **Curso:** Análise e Desenvolvimento de Sistemas
+- **Disciplina:** Projeto Multidisciplinar — Trilha Back-End
+- **Polo de apoio:** Diadema
+- **Semestre:** Último módulo
+- **Professora:** Me. Luciane Yanase Kanashiro
+- **Instituição:** Centro Universitário Internacional UNINTER
 - **Repositório:** https://github.com/lucsgdeo/ProjetoBackendFacul.git
-- Recife, 22 de novembro de 2026
+- Diadema, 2026
 
 > Esta é a fonte editável do relatório. A versão entregue é o PDF gerado a partir
 > deste conteúdo: [`5297094_Projeto_Back_End.PDF`](5297094_Projeto_Back_End.PDF).
 
-## Sumário
-
-1. Introdução
-2. Requisitos Funcionais e Não Funcionais
-3. Modelo de Dados
-4. Diagramas de Domínio e Casos de Uso
-5. Descrição da Feature Crítica
-6. Contrato da API
-7. Segurança, LGPD e Auditoria
-8. Plano de Testes
-9. Conclusão
-10. Referências
-11. Uso de Inteligência Artificial
-
-## 1. Introdução
+## 1 Introdução
 
 Este relatório apresenta a implementação do backend MVP do projeto multidisciplinar
 “Raízes do Nordeste”, rede ficcional de restaurantes nordestinos. O trabalho segue o roteiro
@@ -39,9 +29,11 @@ objetivo é entregar um sistema enxuto, reprodutível e fácil de corrigir e tes
 um banco vazio. O código-fonte está disponível em
 https://github.com/lucsgdeo/ProjetoBackendFacul.git.
 
-## 2. Requisitos Funcionais e Não Funcionais
+## 2 Análise e Requisitos
 
 ### 2.1 Requisitos funcionais
+
+*Quadro 1 – Requisitos funcionais*
 
 | ID | Requisito | Prioridade | Situação |
 | --- | --- | --- | --- |
@@ -64,7 +56,11 @@ https://github.com/lucsgdeo/ProjetoBackendFacul.git.
 | RF17 | Integrar com gateway de pagamento real | Baixa | Proposta (fora do MVP) |
 | RF18 | Gerar relatórios gerenciais consolidados | Baixa | Proposta (fora do MVP) |
 
+*Fonte: elaborado pelo autor (2026).*
+
 ### 2.2 Requisitos não funcionais
+
+*Quadro 2 – Requisitos não funcionais*
 
 | ID | Requisito | Prioridade | Situação |
 | --- | --- | --- | --- |
@@ -80,6 +76,8 @@ https://github.com/lucsgdeo/ProjetoBackendFacul.git.
 | RNF10 | Rotina automática de retenção e anonimização | Média | Proposta (fora do MVP) |
 | RNF11 | Monitoramento e métricas de disponibilidade | Baixa | Proposta (fora do MVP) |
 | RNF12 | Containerização com Docker Compose | Baixa | Proposta (fora do MVP) |
+
+*Fonte: elaborado pelo autor (2026).*
 
 ### 2.3 Justificativa da priorização
 
@@ -107,61 +105,29 @@ aplicável a cada item, calcula o desconto por item e limita o resgate de fideli
 do subtotal. O seed inclui “Semana da Tapioca” (10% na unidade 1, produto 1) e “Cuscuz em
 promoção” (15% em todas as unidades, produto 2).
 
-## 3. Modelo de Dados
+## 3 Modelagem e Arquitetura
 
-O banco possui 11 tabelas: usuários, unidades, produtos, estoques, promoções, pedidos, itens
-de pedido, pagamentos, movimentações de estoque, movimentações de fidelidade e logs de
-auditoria. Cada produto tem um saldo por unidade, garantido pela chave única
-`(unidadeId, produtoId)`. Pedidos possuem chave de idempotência única e opcional; itens e
-pagamentos usam exclusão em cascata. Valores monetários são `Decimal(10,2)`.
-
-![DER](imagens/der.png)
-
-*Figura 1 — Diagrama de Entidade-Relacionamento (DER) do banco de dados.*
-
-A fonte detalhada do modelo está em [`DER.md`](DER.md) e em
-[`prisma/schema.prisma`](../prisma/schema.prisma).
-
-## 4. Diagramas de Domínio e Casos de Uso
-
-### 4.1 Diagrama de classes
-
-As classes de domínio representam as entidades e as operações que os casos de uso invocam.
-Pedido, por exemplo, concentra `criarPedido()`, `alterarStatus()` e `processarPagamento()`,
-refletindo diretamente as rotas de pedidos.
-
-![Diagrama de classes](imagens/diagrama-classes.png)
-
-*Figura 2 — Diagrama de classes da visão de domínio.*
-
-### 4.2 Diagrama de casos de uso
+### 3.1 Diagrama de casos de uso
 
 Os atores são Cliente, Atendente, Cozinha, Gerente e o sistema externo Gateway de Pagamento
 Mock. O Gateway participa indiretamente do caso de uso “Solicitar pagamento mock”,
 representando a integração simulada.
 
+*Figura 1 – Diagrama de casos de uso com os atores do sistema*
+
 ![Diagrama de casos de uso](imagens/diagrama-casos-uso.png)
 
-*Figura 3 — Diagrama de casos de uso com os atores do sistema.*
+*Fonte: elaborado pelo autor (2026).*
 
-### 4.3 Diagrama de sequência
+### 3.2 Descrição da feature crítica
 
-O diagrama de sequência detalha a troca de mensagens entre Cliente, API, PedidoService,
-banco e Gateway no fluxo crítico.
-
-![Diagrama de sequência](imagens/diagrama-sequencia.png)
-
-*Figura 4 — Diagrama de sequência do fluxo Pedido → Pagamento → Status.*
-
-## 5. Descrição da Feature Crítica
-
-### 5.1 Objetivo e atores
+#### 3.2.1 Objetivo e atores
 
 Feature: criação de pedido com pagamento simulado e atualização de status. Atores: Cliente
 (origem do pedido), Atendente (balcão/pickup e entrega), Cozinha (preparo), Gerente
 (cancelamento e auditoria) e Gateway de Pagamento Mock (sistema externo simulado).
 
-### 5.2 Fluxo principal
+#### 3.2.2 Fluxo principal
 
 1. O cliente (ou a equipe) envia `POST /pedidos` com unidade, canal e itens.
 2. A API valida token, papéis, unidade ativa, produtos ativos e saldo de estoque.
@@ -174,19 +140,19 @@ Feature: criação de pedido com pagamento simulado e atualização de status. A
 8. A cozinha avança para `EM_PREPARO` e `PRONTO`; o atendente finaliza em `ENTREGUE`.
 9. Cada etapa sensível gera log de auditoria com usuário, entidade e detalhes.
 
-### 5.3 Pré-condições
+#### 3.2.3 Pré-condições
 
 Seed aplicado; usuário autenticado; cliente com consentimento LGPD (e com consentimento de
 fidelidade se houver resgate); unidade e produtos ativos; estoque disponível; token JWT
 válido.
 
-### 5.4 Pós-condições
+#### 3.2.4 Pós-condições
 
 Pedido e pagamento persistidos; status coerente com o resultado do pagamento; estoque
 atualizado conforme a aprovação; saldo de pontos e histórico atualizados; logs de auditoria
 gravados. Em caso de recusa, o pedido permanece elegível para nova tentativa.
 
-### 5.5 Exceções
+#### 3.2.5 Exceções
 
 - `400`/`422`: dados ausentes ou inválidos (inclusive `canalPedido`).
 - `401`/`403`: sem token ou sem permissão/posse do recurso.
@@ -195,7 +161,7 @@ gravados. Em caso de recusa, o pedido permanece elegível para nova tentativa.
   status inválida.
 - Recusa do gateway: pedido marcado como `PAGAMENTO_RECUSADO`, sem consumo de estoque.
 
-### 5.6 Regras de negócio
+#### 3.2.6 Regras de negócio
 
 - `canalPedido` é obrigatório e pertence ao enum de domínio.
 - Total = subtotal − desconto de promoção − desconto de fidelidade; resgate limitado a 30%
@@ -206,12 +172,75 @@ gravados. Em caso de recusa, o pedido permanece elegível para nova tentativa.
 - Idempotência evita duplicidade; transições respeitam o fluxo e os perfis.
 - Cancelamento devolve estoque e estorna pontos quando o pedido já havia sido confirmado.
 
-## 6. Contrato da API
+### 3.3 Diagrama Entidade-Relacionamento e modelo de dados
+
+O banco possui 11 tabelas: usuários, unidades, produtos, estoques, promoções, pedidos, itens
+de pedido, pagamentos, movimentações de estoque, movimentações de fidelidade e logs de
+auditoria. Cada produto tem um saldo por unidade, garantido pela chave única
+`(unidadeId, produtoId)`. Pedidos possuem chave de idempotência única e opcional; itens e
+pagamentos usam exclusão em cascata. Valores monetários são `Decimal(10,2)`.
+
+*Figura 2 – Diagrama de Entidade-Relacionamento (DER) do banco de dados*
+
+![DER](imagens/der.png)
+
+*Fonte: elaborado pelo autor (2026).*
+
+A fonte detalhada do modelo está em `docs/DER.md` e em `prisma/schema.prisma`.
+
+### 3.4 Arquitetura em camadas
+
+O código-fonte está organizado em camadas, com a seguinte separação de responsabilidades:
+
+```
+src/
+├── api/                 camada HTTP (Express)
+│   ├── controllers/     leem req/res, validam e chamam a aplicação
+│   ├── docs/            especificação OpenAPI
+│   ├── middlewares/     autenticação, papéis, erros e validação
+│   ├── routes/          definição das rotas
+│   └── schemas/         validações com Zod
+├── application/         regras de negócio (casos de uso)
+├── domain/              enums/regras puras e erros da aplicação
+├── infrastructure/      Prisma, repositórios e serviço de pagamento mock
+├── config/              variáveis de ambiente
+├── app.ts               configuração do Express
+└── server.ts            inicialização do servidor
+```
+
+As dependências seguem o sentido `api -> application -> domain` e
+`application -> infrastructure`. Os enums de domínio são reexportados em
+`src/domain/enums.ts` a partir do schema do Prisma, evitando duplicar os valores permitidos.
+
+### 3.5 Diagrama de classes
+
+As classes de domínio representam as entidades e as operações que os casos de uso invocam.
+Pedido, por exemplo, concentra `criarPedido()`, `alterarStatus()` e `processarPagamento()`,
+refletindo diretamente as rotas de pedidos.
+
+*Figura 3 – Diagrama de classes da visão de domínio*
+
+![Diagrama de classes](imagens/diagrama-classes.png)
+
+*Fonte: elaborado pelo autor (2026).*
+
+### 3.6 Diagrama de sequência do fluxo crítico
+
+O diagrama de sequência detalha a troca de mensagens entre Cliente, API, PedidoService,
+banco e Gateway no fluxo crítico.
+
+*Figura 4 – Diagrama de sequência do fluxo Pedido → Pagamento → Status*
+
+![Diagrama de sequência](imagens/diagrama-sequencia.png)
+
+*Fonte: elaborado pelo autor (2026).*
+
+## 4 API e Endpoints
 
 A especificação interativa está disponível em `http://localhost:3000/docs` e o JSON OpenAPI
 em `http://localhost:3000/docs.json`.
 
-### 6.1 Padrão de erro
+### 4.1 Padrão de erro
 
 Todas as falhas usam exatamente o mesmo JSON, independentemente do status:
 
@@ -231,7 +260,9 @@ Status utilizados: `200` (consulta/atualização), `201` (criação), `204` (sem
 `400`/`422` (validação), `401` (não autenticado), `403` (sem permissão), `404` (não
 encontrado), `409` (conflito de regra), `500` (erro inesperado).
 
-### 6.2 Lista de endpoints
+### 4.2 Lista de endpoints
+
+*Quadro 3 – Endpoints da API*
 
 | Método | Rota | Descrição | Permissão |
 | --- | --- | --- | --- |
@@ -261,7 +292,9 @@ encontrado), `409` (conflito de regra), `500` (erro inesperado).
 | GET | `/fidelidade/historico` | Histórico (paginado) | autenticado |
 | GET | `/auditoria` | Logs de auditoria (paginado) | GERENTE |
 
-### 6.3 Especificação detalhada (principais endpoints)
+*Fonte: elaborado pelo autor (2026).*
+
+### 4.3 Especificação detalhada (principais endpoints)
 
 **POST /auth/register** — cadastrar cliente registrando consentimento. Pública.
 
@@ -348,9 +381,11 @@ informa `clienteId` na query. Response `200`:
 `200`: `{"data":[{"acao":"PEDIDO_CRIADO","entidade":"Pedido","detalhes":{...}}],"paginacao":{...}}`.
 Status: `200`, `401`, `403`.
 
-## 7. Segurança, LGPD e Auditoria
+## 5 LGPD, Privacidade e Segurança
 
-### 7.1 Dados coletados e base legal
+### 5.1 Dados coletados e base legal
+
+*Quadro 4 – Dados coletados e base legal*
 
 | Dado | Finalidade | Base legal (art. 7º da LGPD) |
 | --- | --- | --- |
@@ -361,13 +396,15 @@ Status: `200`, `401`, `403`.
 | Pedidos e pagamentos | Atendimento e cobrança | Execução de contrato (V) |
 | IP e ações em logs | Rastrear ações sensíveis | Obrigação legal (II) e legítimo interesse (IX) |
 
-### 7.2 Consentimento e minimização
+*Fonte: elaborado pelo autor (2026).*
+
+### 5.2 Consentimento e minimização
 
 O cadastro exige `consentimentoLgpd = true`; o uso de pontos exige consentimento específico.
 Não são coletados CPF, telefone ou dados de cartão. O campo `senhaHash` nunca aparece em
 resposta, e clientes acessam somente seus próprios dados.
 
-### 7.3 Retenção e anonimização
+### 5.3 Retenção e anonimização
 
 Pedidos e pagamentos são mantidos por 5 anos por obrigações fiscais; logs de auditoria por
 2 anos. Produtos são desativados em vez de apagados, preservando o histórico. Após revogação
@@ -375,16 +412,57 @@ do consentimento de fidelidade, saldo e histórico deixam de ser exibidos. A rot
 de anonimização (remover nome/e-mail e manter apenas agregados) ficou como proposta (RNF10) e
 não é executada neste MVP.
 
-### 7.4 Controles e logs
+### 5.4 Controles e logs
 
 Senhas com bcrypt, JWT validado por requisição, autorização por perfil e posse, validação
 Zod e consultas parametrizadas via Prisma. A API registra: cadastro, login, consentimento,
 criação de pedido, tentativa/resultado de pagamento, mudança de status, cancelamento,
 movimentação de estoque e consultas a saldo/histórico de fidelidade.
 
-## 8. Plano de Testes
+## 6 Entrega Técnica
 
-### 8.1 Como executar
+### 6.1 Repositório e evidências
+
+- Repositório Git: https://github.com/lucsgdeo/ProjetoBackendFacul.git
+- Swagger interativo: `http://localhost:3000/docs`
+- Especificação OpenAPI em JSON: `http://localhost:3000/docs.json`
+- Coleção Postman/Insomnia: `postman/raizes-do-nordeste.postman_collection.json`
+- DER: `docs/imagens/der.png`
+- Instruções completas de execução: `README.md`
+
+### 6.2 Pré-requisitos e tecnologias
+
+Node.js 20 ou superior, npm e PostgreSQL 14 ou superior. A API usa Node.js, TypeScript,
+Express, PostgreSQL e Prisma, com autenticação JWT, senhas com bcrypt, documentação
+Swagger/OpenAPI, validação com Zod e configuração via dotenv.
+
+### 6.3 Passo a passo de execução
+
+```bash
+npm install            # instala as dependências
+cp .env.example .env   # configura as variáveis de ambiente
+npm run db:migrate     # cria as tabelas e gera o Prisma Client
+npm run db:seed        # popula os dados de teste
+npm run dev            # inicia a API
+npm test               # executa os testes (em outro terminal)
+```
+
+### 6.4 Usuários de teste
+
+*Quadro 5 – Usuários de teste*
+
+| Perfil | E-mail | Senha |
+| --- | --- | --- |
+| CLIENTE | cliente@raizes.com | Cliente@123 |
+| ATENDENTE | atendente@raizes.com | Atendente@123 |
+| COZINHA | cozinha@raizes.com | Cozinha@123 |
+| GERENTE | gerente@raizes.com | Gerente@123 |
+
+*Fonte: elaborado pelo autor (2026).*
+
+## 7 Plano de Testes
+
+### 7.1 Como executar
 
 Com PostgreSQL disponível: `npm install`, `cp .env.example .env`, `npm run db:migrate`,
 `npm run db:seed`, `npm run dev` e, em outro terminal, `npm test`. A coleção Postman deve ser
@@ -392,10 +470,11 @@ executada em ordem, a partir da pasta `1. Autenticação`. Usuários do seed:
 `cliente@raizes.com`, `atendente@raizes.com`, `cozinha@raizes.com` e `gerente@raizes.com`
 (senhas terminam em `@123`).
 
-A fonte completa dos cenários está em [`plano-de-testes.md`](plano-de-testes.md) e a coleção
-em [`postman/raizes-do-nordeste.postman_collection.json`](../postman/raizes-do-nordeste.postman_collection.json).
+A fonte completa dos cenários está em `docs/plano-de-testes.md` e a coleção em `postman/raizes-do-nordeste.postman_collection.json`.
 
-### 8.2 Cenários executados
+### 7.2 Cenários executados
+
+*Quadro 6 – Cenários de teste executados*
 
 | ID | Endpoint | Pré-condição | Entrada | Esperado | Evidência |
 | --- | --- | --- | --- | --- | --- |
@@ -436,14 +515,16 @@ em [`postman/raizes-do-nordeste.postman_collection.json`](../postman/raizes-do-n
 | T35 | `POST /pedidos` | Saldo 5, 5 pedidos paralelos | 2 unidades por pedido | `2×201`, `3×409`, saldo 1 | teste #35 |
 | T36 | `POST /pedidos/:id/pagamento` | Pontos reservados e saldo zero | `simular: APROVADO` | `409`, `PONTOS_INSUFICIENTES` | Pontos insuficientes |
 
-### 8.3 Cobertura e resultado
+*Fonte: elaborado pelo autor (2026).*
+
+### 7.3 Cobertura e resultado
 
 Os 36 cenários incluem 19 positivos e 17 negativos e cobrem autenticação, autorização,
 validação, `404`, estoque, pagamento aprovado/recusado, idempotência, concorrência,
 duplicidade, pontos, paginação e auditoria. A execução local registrou 36 testes aprovados e
 0 falhas.
 
-## 9. Conclusão
+## 8 Conclusão
 
 O DER, as classes e os casos de uso se ligam diretamente aos endpoints: o DER define as
 tabelas que os endpoints persistem e consultam; as classes representam as entidades e
@@ -467,11 +548,13 @@ corretor reproduzir os mesmos cenários.
 Como evolução, permanecem as propostas de notificações, gateway real, relatórios,
 anonimização automática, monitoramento e containerização, sem prejuízo do MVP entregue.
 
-## 10. Referências
+## Referências
 
-UNINTER. *Roteiro de Atividade Prática de Projeto Multidisciplinar — Trilha Back-End*. 2026.
+EXPRESS. *Express 5 — API Reference*. Disponível em: https://expressjs.com. Acesso em: 22 nov.
+2026.
 
-UNINTER. *Projeto Multidisciplinar — Estudo de Caso: Rede “Raízes do Nordeste”*. 2026.
+NODE.JS. *Node.js v20 Documentation*. Disponível em: https://nodejs.org/docs. Acesso em: 22
+nov. 2026.
 
 OPENAPI INITIATIVE. *OpenAPI Specification 3.0.3*. Disponível em:
 https://spec.openapis.org/oas/v3.0.3. Acesso em: 22 nov. 2026.
@@ -479,15 +562,9 @@ https://spec.openapis.org/oas/v3.0.3. Acesso em: 22 nov. 2026.
 PRISMA. *Documentation — Prisma ORM*. Disponível em: https://www.prisma.io/docs. Acesso em:
 22 nov. 2026.
 
-NODE.JS. *Node.js v20 Documentation*. Disponível em: https://nodejs.org/docs. Acesso em: 22
-nov. 2026.
+UNINTER. *Projeto Multidisciplinar — Estudo de Caso: Rede “Raízes do Nordeste”*. 2026.
 
-EXPRESS. *Express 5 — API Reference*. Disponível em: https://expressjs.com. Acesso em: 22 nov.
-2026.
+UNINTER. *Roteiro de Atividade Prática de Projeto Multidisciplinar — Trilha Back-End*. 2026.
 
 ZOD. *Documentation*. Disponível em: https://zod.dev. Acesso em: 22 nov. 2026.
 
-## 11. Uso de Inteligência Artificial
-
-A inteligência artificial foi utilizada apenas como referência e para a escrita de certos
-textos específicos, entre eles o README do repositório.

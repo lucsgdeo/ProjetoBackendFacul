@@ -9,7 +9,7 @@ A API usa **Node.js + TypeScript + Express + PostgreSQL + Prisma**, autenticaç�
 com **JWT** e senhas com **bcrypt**, documentação **Swagger/OpenAPI**, validação
 com **Zod** e configuração via **dotenv**.
 
-**Repositório público:** https://github.com/seu-usuario/ProjetoBackendFacul
+**Repositório público:** https://github.com/lucsgdeo/ProjetoBackendFacul.git
 
 **Relatório (RU 5297094):** [`docs/RU_Projeto_Back_End.pdf`](docs/RU_Projeto_Back_End.pdf)
 

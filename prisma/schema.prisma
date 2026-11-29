@@ -1,7 +1,3 @@
-// Schema do banco de dados da API "Raízes do Nordeste".
-// Foi mantido simples de propósito: cada tabela representa uma parte do fluxo
-// de pedido, pagamento, estoque, fidelidade e auditoria.
-
 generator client {
   provider = "prisma-client-js"
 }

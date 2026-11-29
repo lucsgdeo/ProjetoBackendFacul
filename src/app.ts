@@ -10,8 +10,6 @@ export const app = express();
 app.disable("x-powered-by");
 app.use(express.json({ limit: "1mb" }));
 
-// Log simples de cada requisição. Ajuda a acompanhar o fluxo durante a
-// apresentação do trabalho.
 app.use((req, res, next) => {
   const inicio = Date.now();
 
@@ -27,7 +25,6 @@ app.get("/health", (_req, res) => {
   res.json({ status: "ok", servico: "raizes-do-nordeste-api" });
 });
 
-// Documentação interativa (Swagger) e o JSON OpenAPI.
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
 app.get("/docs.json", (_req, res) => {
   res.json(openapi);

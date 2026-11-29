@@ -4,8 +4,6 @@ export type ResultadoPagamentoMock = {
   transacaoId: string;
 };
 
-// Simula um gateway de pagamento. Em um sistema real, aqui entraria uma
-// chamada HTTP para o provedor de pagamento.
 export function processarPagamentoMock(
   valor: number,
   simular: "APROVADO" | "RECUSADO"

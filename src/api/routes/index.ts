@@ -9,7 +9,6 @@ import { rotasPagamento } from "./pagamentoRoutes";
 import { rotasFidelidade } from "./fidelidadeRoutes";
 import { rotasAuditoria } from "./auditoriaRoutes";
 
-// Junta todas as rotas em um único roteador.
 const rotas = Router();
 
 rotas.use("/auth", rotasAuth);

@@ -50,9 +50,6 @@ export async function movimentarEstoque(
   await buscarProduto(dados.produtoId);
 
   const resultado = await prisma.$transaction(async (tx) => {
-    // Entrada e saída são feitas direto no banco (increment / decrement
-    // condicional), sem "ler e depois gravar", para não perder movimentações
-    // feitas ao mesmo tempo.
     if (dados.tipo === TipoMovimentacaoEstoque.ENTRADA) {
       await estoqueRepository.incrementarQuantidade(
         dados.unidadeId,

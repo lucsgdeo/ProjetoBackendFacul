@@ -97,7 +97,6 @@ export async function buscarPagamento(
   res.json(pagamento);
 }
 
-// Aliases para o recurso /pagamentos/:pedidoId.
 export async function pagarPorPedido(
   req: Request,
   res: Response

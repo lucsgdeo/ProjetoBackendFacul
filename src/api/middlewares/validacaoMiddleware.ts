@@ -1,7 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../../domain/errors/AppError";
 
-// Lê um id da URL e confirma que ele é um número inteiro positivo.
 export function lerId(
   valor: string | string[] | undefined,
   nomeDoParametro = "id"
@@ -20,7 +19,6 @@ export function lerId(
   return numero;
 }
 
-// Middleware que responde 404 para qualquer rota não encontrada.
 export function rotaNaoEncontrada(
   req: Request,
   res: Response,

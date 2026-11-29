@@ -36,9 +36,6 @@ export function contarPorUnidade(unidadeId: number) {
   return prisma.estoque.count({ where: { unidadeId } });
 }
 
-// Baixa o estoque em uma única instrução no banco, e só se houver saldo.
-// Com "ler e depois gravar", dois pedidos simultâneos podiam vender a mesma
-// unidade; aqui o próprio UPDATE confere o saldo e trava a linha.
 export async function baixarSeDisponivel(
   unidadeId: number,
   produtoId: number,

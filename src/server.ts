@@ -7,7 +7,6 @@ const servidor = app.listen(env.port, () => {
   console.log(`Swagger em http://localhost:${env.port}/docs`);
 });
 
-// Fecha o servidor e a conexão com o banco quando o processo é encerrado.
 async function encerrar(): Promise<void> {
   console.log("Encerrando a API...");
 

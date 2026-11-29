@@ -8,7 +8,6 @@ const rotasPedido = Router();
 
 rotasPedido.use(exigirAutenticacao);
 
-// Cliente, atendente e gerente podem criar pedidos.
 rotasPedido.post(
   "/",
   exigirPerfil(
@@ -22,7 +21,6 @@ rotasPedido.post(
 rotasPedido.get("/", pedidoController.listar);
 rotasPedido.get("/:id", pedidoController.buscar);
 
-// Cozinha avança o preparo; atendente entrega; gerente pode cancelar.
 rotasPedido.patch(
   "/:id/status",
   exigirPerfil(
@@ -33,7 +31,6 @@ rotasPedido.patch(
   pedidoController.atualizarStatus
 );
 
-// O pagamento é simulado. O cliente pode tentar pagar o próprio pedido.
 rotasPedido.post(
   "/:id/pagamento",
   exigirPerfil(

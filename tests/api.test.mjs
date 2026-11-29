@@ -1,14 +1,3 @@
-// Testes de integração do fluxo principal da API.
-//
-// Como rodar:
-//   1. npm run db:migrate
-//   2. npm run db:seed
-//   3. npm run dev          (em outro terminal)
-//   4. npm test
-//
-// Os testes usam a API de verdade, com banco PostgreSQL.
-// Eles cobrem cenários positivos e negativos do trabalho.
-
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 
@@ -66,8 +55,6 @@ async function login(email, senha) {
   return resposta.dados.accessToken;
 }
 
-// Percorre todas as páginas do estoque da unidade 1. Cada execução dos testes
-// cria produtos novos, então o produto procurado pode não estar na página 1.
 async function buscarEstoqueDoProduto(token, produtoId) {
   for (let page = 1; ; page++) {
     const resposta = await chamar(
@@ -119,7 +106,6 @@ before(async () => {
   });
   estado.clienteId = perfil.dados.id;
 
-  // Cria um produto exclusivo para os testes, para não depender do seed.
   const produto = await chamar("POST", "/produtos", {
     token: estado.tokens.gerente,
     body: {
@@ -150,7 +136,6 @@ before(async () => {
 });
 
 after(async () => {
-  // Ao final, desativa os produtos criados para não sujar as listagens.
   const produtosParaDesativar = [
     estado.produtoId,
     ...estado.produtosExtras,
@@ -840,7 +825,6 @@ describe("Concorrência, duplicidade e pontos", () => {
 
     const token = await login(email, "Senha@123");
 
-    // Pedido aprovado para o cliente ganhar 10 pontos (R$ 100 -> 10 pontos).
     const ganho = await chamar("POST", "/pedidos", {
       token,
       body: {
@@ -854,7 +838,6 @@ describe("Concorrência, duplicidade e pontos", () => {
     const saldoInicial = await chamar("GET", "/fidelidade/saldo", { token });
     assert.equal(saldoInicial.dados.pontos, 10);
 
-    // Dois pedidos recusados reservam os mesmos 10 pontos.
     const criarRecusado = () =>
       chamar("POST", "/pedidos", {
         token,

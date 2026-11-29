@@ -10,8 +10,6 @@ export interface DadosAuditoria {
   ip?: string;
 }
 
-// O log de auditoria nunca deve derrubar a operação principal.
-// Se der erro, apenas mostramos no console.
 export async function registrarAuditoria(dados: DadosAuditoria): Promise<void> {
   try {
     const data: Prisma.LogAuditoriaUncheckedCreateInput = {

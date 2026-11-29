@@ -1,8 +1,5 @@
 import { z } from "zod";
 
-// Validações simples de autenticação e perfil.
-// O objetivo é deixar claro o que cada rota espera receber.
-
 export const registrarSchema = z.object({
   nome: z.string().min(3, "O nome deve ter pelo menos 3 caracteres."),
   email: z.email("Informe um e-mail válido."),

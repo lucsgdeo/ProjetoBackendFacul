@@ -4,7 +4,6 @@ import { arredondar } from "./dinheiro";
 export const VALOR_DE_CADA_PONTO = 0.1;
 export const LIMITE_DESCONTO_FIDELIDADE = 0.3;
 
-// Regra simples: a cada R$ 10,00 pagos, o cliente ganha 1 ponto.
 export function calcularPontosGanhos(total: number): number {
   return Math.floor(total / 10);
 }

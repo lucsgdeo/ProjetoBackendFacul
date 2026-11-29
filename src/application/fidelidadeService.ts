@@ -16,7 +16,6 @@ export async function consultarSaldo(
     throw new AppError(404, "CLIENTE_NAO_ENCONTRADO", "Cliente não encontrado.");
   }
 
-  // Consultar pontos é acesso a dado sensível: registra quem consultou.
   await registrarAuditoria({
     usuarioId: usuario.id,
     acao: "SALDO_FIDELIDADE_CONSULTADO",

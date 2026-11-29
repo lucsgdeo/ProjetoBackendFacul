@@ -1,4 +1,3 @@
-// Monta o bloco de paginação usado por todas as listagens.
 export function montarPaginacao(total: number, page: number, limit: number) {
   return {
     page,
@@ -8,8 +7,6 @@ export function montarPaginacao(total: number, page: number, limit: number) {
   };
 }
 
-// Para listas pequenas que já vieram inteiras do banco (unidades e produtos),
-// recortamos a página aqui mesmo.
 export function paginarLista<T>(
   itens: T[],
   page: number,

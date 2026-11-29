@@ -92,9 +92,6 @@ function pedidoParaResposta(pedido: PedidoComRelacoes) {
   };
 }
 
-// Debita os pontos do resgate só se o saldo ainda cobrir o valor. A checagem
-// fica no próprio UPDATE para que dois pedidos ao mesmo tempo não gastem os
-// mesmos pontos.
 async function debitarPontosResgatados(
   tx: Prisma.TransactionClient,
   clienteId: number,
@@ -308,7 +305,6 @@ export async function criarPedido(
     );
   }
 
-  // Registra a tentativa antes de chamar o gateway simulado.
   await registrarAuditoria({
     usuarioId: usuario.id,
     acao: "PAGAMENTO_TENTATIVA",
@@ -392,9 +388,6 @@ export async function criarPedido(
         tx
       );
 
-      // Os pontos só saem do saldo quando o pagamento é aprovado. Num pedido
-      // recusado, o resgate fica reservado em pontosUtilizados e é debitado
-      // se uma nova tentativa de pagamento for aprovada.
       if (pagamentoAprovado && pontosUtilizados > 0) {
         await debitarPontosResgatados(tx, clienteId, novoPedido.id, pontosUtilizados);
       }
@@ -423,8 +416,6 @@ export async function criarPedido(
       return novoPedido;
     });
   } catch (erro) {
-    // Se duas requisições usarem a mesma chave de idempotência ao mesmo tempo,
-    // o banco bloqueia a segunda. Nesse caso, devolvemos o pedido já criado.
     if (
       chaveIdempotencia &&
       erro instanceof Prisma.PrismaClientKnownRequestError &&
@@ -562,7 +553,6 @@ export async function atualizarStatusDoPedido(
         );
       }
 
-      // Estorna os pontos ganhos e devolve os pontos que foram usados.
       const cliente = await tx.usuario.findUnique({
         where: { id: pedido.clienteId },
       });

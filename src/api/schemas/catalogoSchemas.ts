@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-// Schemas de unidades, produtos, estoque e fidelidade.
-
 export const criarUnidadeSchema = z.object({
   nome: z.string().min(3, "O nome da unidade é obrigatório."),
   cidade: z.string().min(2, "A cidade é obrigatória."),
@@ -28,7 +26,6 @@ export const movimentarEstoqueSchema = z.object({
   motivo: z.string().min(3, "Informe o motivo da movimentação."),
 });
 
-// Versão usada pela rota /estoque/movimentacoes, onde a unidade vai no corpo.
 export const movimentarEstoqueComUnidadeSchema =
   movimentarEstoqueSchema.extend({
     unidadeId: z.coerce.number().int().positive(),

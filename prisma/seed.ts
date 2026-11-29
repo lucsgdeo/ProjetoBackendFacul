@@ -236,9 +236,6 @@ async function main() {
     },
   });
 
-  // As unidades, produtos e promoções acima foram criados com ids fixos
-  // para deixar os testes previsíveis. O PostgreSQL não avança a sequence
-  // sozinho nesse caso, então ajustamos o próximo id manualmente.
   await prisma.$executeRaw`
     SELECT setval(pg_get_serial_sequence('unidades', 'id'),
                   COALESCE((SELECT MAX(id) FROM unidades), 1))

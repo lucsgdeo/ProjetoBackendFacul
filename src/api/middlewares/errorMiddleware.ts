@@ -4,9 +4,6 @@ import { ZodError } from "zod";
 import { AppError } from "../../domain/errors/AppError";
 import type { DetalheErro } from "../../domain/errors/AppError";
 
-// Todas as respostas de erro da API passam por aqui.
-// O formato é sempre o mesmo pedido no trabalho:
-// { error, message, details, timestamp, path }
 export const tratarErros: ErrorRequestHandler = (erro, req, res, _next) => {
   let statusCode = 500;
   let codigo = "ERRO_INTERNO";
@@ -40,7 +37,6 @@ export const tratarErros: ErrorRequestHandler = (erro, req, res, _next) => {
     erro instanceof SyntaxError &&
     "body" in erro
   ) {
-    // JSON mal formatado enviado no corpo da requisição.
     statusCode = 400;
     codigo = "JSON_INVALIDO";
     mensagem = "O corpo da requisição não é um JSON válido.";

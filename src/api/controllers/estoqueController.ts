@@ -16,7 +16,6 @@ export async function listar(req: Request, res: Response): Promise<void> {
   res.json(estoque);
 }
 
-// Alias da listagem para a rota /estoque?unidadeId=...
 export async function listarPorQuery(req: Request, res: Response): Promise<void> {
   const unidadeId = lerId(
     req.query.unidadeId as string | string[] | undefined,
@@ -28,7 +27,6 @@ export async function listarPorQuery(req: Request, res: Response): Promise<void>
   res.json(estoque);
 }
 
-// Alias da movimentação para POST /estoque/movimentacoes.
 export async function movimentarPorCorpo(
   req: Request,
   res: Response
@@ -40,7 +38,6 @@ export async function movimentarPorCorpo(
 
   res.status(201).json(movimentacao);
 }
-
 
 export async function movimentar(req: Request, res: Response): Promise<void> {
   const usuario = obterUsuario(req);

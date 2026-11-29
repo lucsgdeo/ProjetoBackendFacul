@@ -3,7 +3,6 @@ import type { RoleUsuario } from "@prisma/client";
 import { AppError } from "../../domain/errors/AppError";
 import { obterUsuario } from "./authMiddleware";
 
-// Uso: router.post("/", exigirPerfil("GERENTE"), controller)
 export function exigirPerfil(...perfis: RoleUsuario[]) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     try {

@@ -3,8 +3,6 @@ export interface DetalheErro {
   issue: string;
 }
 
-// Erro usado quando a própria regra de negócio quer devolver uma resposta
-// com status HTTP e código de erro específicos.
 export class AppError extends Error {
   public readonly statusCode: number;
   public readonly code: string;

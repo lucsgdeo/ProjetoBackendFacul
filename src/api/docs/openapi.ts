@@ -1,7 +1,3 @@
-// Documentação OpenAPI da API.
-// Fica em um arquivo TypeScript para o swagger-ui-express conseguir carregar
-// sem precisar ler JSON do disco em tempo de execução.
-
 const erroSchema = {
   type: "object",
   properties: {

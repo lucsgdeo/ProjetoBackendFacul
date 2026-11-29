@@ -1,7 +1,6 @@
 import { RoleUsuario, StatusPedido } from "@prisma/client";
 import { AppError } from "./errors/AppError";
 
-// Diz quais status podem ser alcançados a partir de cada status atual.
 const transicoesPermitidas: Record<StatusPedido, StatusPedido[]> = {
   AGUARDANDO_PAGAMENTO: [StatusPedido.CONFIRMADO, StatusPedido.PAGAMENTO_RECUSADO, StatusPedido.CANCELADO],
   CONFIRMADO: [StatusPedido.EM_PREPARO, StatusPedido.CANCELADO],
@@ -12,7 +11,6 @@ const transicoesPermitidas: Record<StatusPedido, StatusPedido[]> = {
   PAGAMENTO_RECUSADO: [StatusPedido.CANCELADO],
 };
 
-// Perfis que podem mudar o pedido para cada status.
 const perfisPermitidosPorStatus: Partial<Record<StatusPedido, RoleUsuario[]>> = {
   EM_PREPARO: [RoleUsuario.COZINHA, RoleUsuario.GERENTE],
   PRONTO: [RoleUsuario.COZINHA, RoleUsuario.GERENTE],
@@ -50,7 +48,6 @@ export function validarPerfilParaStatus(
   }
 }
 
-// Se o status atual já reservou/baixou estoque, um cancelamento devolve os itens.
 export function statusComEstoqueBaixado(status: StatusPedido): boolean {
   return (
     status === StatusPedido.CONFIRMADO ||

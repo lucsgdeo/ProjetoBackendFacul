@@ -5,8 +5,6 @@ import { AppError } from "../../domain/errors/AppError";
 import type { UsuarioToken } from "../../domain/usuarioToken";
 import * as usuarioRepository from "../../infrastructure/repositories/usuarioRepository";
 
-// Lê o token "Bearer ..." do cabeçalho Authorization e coloca o usuário
-// autenticado em req.usuario.
 export async function autenticar(req: Request): Promise<void> {
   const cabecalho = req.headers.authorization;
 
@@ -56,7 +54,6 @@ export async function autenticar(req: Request): Promise<void> {
   req.usuario = usuarioToken;
 }
 
-// Garante que a rota só rode depois da autenticação.
 export async function exigirAutenticacao(
   req: Request,
   _res: Response,
@@ -70,7 +67,6 @@ export async function exigirAutenticacao(
   }
 }
 
-// Ajuda os controllers a acessar o usuário sem ficar usando "!".
 export function obterUsuario(req: Request): UsuarioToken {
   if (!req.usuario) {
     throw new AppError(

@@ -8,7 +8,6 @@ const rotasEstoque = Router();
 
 rotasEstoque.use(exigirAutenticacao);
 
-// A equipe da unidade pode consultar o saldo.
 rotasEstoque.get(
   "/:id/estoque",
   exigirPerfil(
@@ -19,15 +18,12 @@ rotasEstoque.get(
   estoqueController.listar
 );
 
-// Entradas e saídas manuais de estoque ficam com atendente e gerente.
 rotasEstoque.post(
   "/:id/estoque/movimentacoes",
   exigirPerfil(RoleUsuario.ATENDENTE, RoleUsuario.GERENTE),
   estoqueController.movimentar
 );
 
-// O mesmo recurso também é exposto em /estoque, com unidadeId no corpo/query,
-// conforme o contrato sugerido no enunciado.
 const rotasEstoqueRecurso = Router();
 
 rotasEstoqueRecurso.use(exigirAutenticacao);

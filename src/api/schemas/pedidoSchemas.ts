@@ -1,8 +1,5 @@
 import { z } from "zod";
 
-// Schemas das rotas de pedidos.
-// canalPedido é obrigatório, como pede o trabalho.
-
 export const canalPedidoSchema = z.enum([
   "APP",
   "TOTEM",
@@ -42,7 +39,6 @@ export const criarPedidoSchema = z.object({
     .array(itemPedidoSchema)
     .min(1, "Informe pelo menos um item.")
     .superRefine((itens, ctx) => {
-      // Cada produto aparece uma vez; para mais unidades, use "quantidade".
       const vistos = new Set<number>();
       itens.forEach((item, indice) => {
         if (vistos.has(item.produtoId)) {

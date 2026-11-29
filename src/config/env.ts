@@ -1,7 +1,5 @@
 import "dotenv/config";
 
-// Centraliza a leitura das variáveis de ambiente.
-// Se alguma variável importante estiver faltando, a API avisa na inicialização.
 const databaseUrl = process.env.DATABASE_URL;
 const jwtSecret = process.env.JWT_SECRET;
 

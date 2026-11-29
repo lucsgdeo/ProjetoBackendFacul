@@ -2,9 +2,6 @@ import { RoleUsuario } from "@prisma/client";
 import { AppError } from "../domain/errors/AppError";
 import type { UsuarioToken } from "../domain/usuarioToken";
 
-// Regra usada em pedidos e fidelidade:
-// - CLIENTE só pode usar o próprio id.
-// - Equipe precisa informar o clienteId quando a rota permite consultar outra pessoa.
 export function resolverClienteId(
   clienteId: number | undefined,
   usuario: UsuarioToken

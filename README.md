@@ -261,5 +261,6 @@ docs/               DER, arquitetura e plano de testes
 
 ## Uso de Inteligência Artificial
 
-A inteligência artificial foi utilizada exclusivamente como apoio na redação, estruturação e revisão textual deste arquivo (`README.md`).
+A inteligência artificial foi utilizada como apoio na redação, estruturação e revisão textual deste arquivo (`README.md`), bem como na revisão geral e checagem de conformidade da documentação do projeto.
+
 

@@ -570,9 +570,10 @@ ZOD. *Documentation*. Disponível em: https://zod.dev. Acesso em: 22 nov. 2026.
 
 ## Uso de Inteligência Artificial
 
-A inteligência artificial foi utilizada exclusivamente como ferramenta de apoio na redação e organização textual do arquivo `README.md` do repositório, em conformidade com as orientações do edital (sem geração de código-fonte, regras de negócio ou respostas avaliativas da atividade prática).
+A inteligência artificial foi utilizada como ferramenta de apoio na redação e organização textual do arquivo `README.md` do repositório, bem como na revisão geral, verificação de conformidade e consistência do projeto e de sua documentação, em conformidade com as orientações do edital (sem geração de código-fonte, regras de negócio ou respostas avaliativas da atividade prática).
 
 - **Ferramenta:** Modelo de Linguagem (IA generativa).
-- **Finalidade:** Revisão ortográfica e estruturação da documentação de execução no `README.md`.
-- **Trechos aproveitados:** Redação das instruções de instalação, execução e tabelas de apoio do `README.md`.
+- **Finalidade:** Revisão ortográfica, estruturação textual do `README.md` e auxílio na conferência de consistência dos entregáveis do projeto.
+- **Trechos aproveitados:** Redação das instruções de instalação e execução no `README.md` e apontamentos na revisão da documentação.
+
 

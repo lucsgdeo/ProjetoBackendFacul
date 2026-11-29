@@ -11,7 +11,7 @@ com **Zod** e configuração via **dotenv**.
 
 **Repositório público:** https://github.com/lucsgdeo/ProjetoBackendFacul.git
 
-**Relatório (RU 5297094):** [`docs/RU_Projeto_Back_End.pdf`](docs/RU_Projeto_Back_End.pdf)
+**Relatório (RU 5297094):** [`docs/5297094_Projeto_Back_End.PDF`](docs/5297094_Projeto_Back_End.PDF) — [fonte editável](docs/RU_Projeto_Back_End.md)
 
 ## Sumário
 
@@ -252,7 +252,7 @@ docs/               DER, arquitetura e plano de testes
 
 ## Documentos de apoio
 
-- [Relatório em PDF (ABNT, RU 5297094)](docs/RU_Projeto_Back_End.pdf)
+- [Relatório em PDF (ABNT, RU 5297094)](docs/5297094_Projeto_Back_End.PDF) — [fonte editável em Markdown](docs/RU_Projeto_Back_End.md)
 - [Modelo de dados / DER](docs/DER.md) — [SVG](docs/imagens/der.svg), [PNG 3×](docs/imagens/der.png)
 - [Diagramas de classes, casos de uso e sequência](docs/diagramas.md) — [classes](docs/imagens/diagrama-classes.svg), [casos de uso](docs/imagens/diagrama-casos-uso.svg), [sequência](docs/imagens/diagrama-sequencia.svg)
 - [Arquitetura e regras](docs/arquitetura.md)
